@@ -176,23 +176,32 @@
             checklistData.forEach(cat => {
                 if (currentFilter !== 'all' && cat.group !== currentFilter) return;
 
-                let catCompleted = 0;
                 let catTotal = cat.items.length;
+                let catCompleted = 0;
+
+                // Step 1: Pre-calculate the completed items for this specific category first
+                cat.items.forEach((item, index) => {
+                    const key = `${cat.id}_${index}`;
+                    if (state[key]) {
+                        catCompleted++;
+                    }
+                });
 
                 const card = document.createElement('div');
                 card.className = 'bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm transition hover:shadow-md';
 
+                // Step 2: Now that we have the correct count, build the header
                 let listHtml = `<div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                     <h3 class="text-lg font-bold text-slate-900">${cat.title}</h3>
                     <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200/60">${catCompleted}/${catTotal}</span>
                 </div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">`;
 
+                // Step 3: Build the checkboxes
                 cat.items.forEach((item, index) => {
                     const key = `${cat.id}_${index}`;
                     const isChecked = !!state[key];
                     totalItems++;
                     if (isChecked) {
-                        catCompleted++;
                         completedItems++;
                     }
 
@@ -204,8 +213,6 @@
                     `;
                 });
 
-                // Update the category counter in the header after counting checked items
-                listHtml = listHtml.replace(`${catCompleted}/${catTotal}</span>`, `${catCompleted}/${catTotal}</span>`);
                 listHtml += `</div>`;
                 card.innerHTML = listHtml;
                 container.appendChild(card);
