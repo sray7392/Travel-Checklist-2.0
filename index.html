@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relocation Master Hub</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#f8fafc">
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl">🧳</span>
+                <h1 class="text-lg sm:text-xl font-bold bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent">Relocation Hub</h1>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button onclick="resetChecklist()" class="text-xs sm:text-sm bg-white hover:bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg transition border border-slate-300 shadow-sm font-medium">Reset All</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs (Pages) -->
+    <nav class="bg-white/60 border-b border-slate-200 overflow-x-auto scrollbar-none sticky top-16 z-40 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 flex space-x-2 py-3">
+            <button onclick="switchTab('all')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap bg-slate-900 text-white shadow-md shadow-slate-900/10" data-target="all">🌟 All Categories</button>
+            <button onclick="switchTab('documents')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900" data-target="documents">📁 Documents</button>
+            <button onclick="switchTab('clothing')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900" data-target="clothing">👔 Clothing & Wear</button>
+            <button onclick="switchTab('grooming')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900" data-target="grooming">🧴 Grooming & Gear</button>
+            <button onclick="switchTab('electronics')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900" data-target="electronics">💻 Electronics & Meds</button>
+            <button onclick="switchTab('backpack')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900" data-target="backpack">🎒 Travel Backpack</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- Overall Progress Card -->
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm relative overflow-hidden">
+            <div class="absolute right-0 top-0 translate-x-4 -translate-y-4 w-48 h-48 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Master Readiness</h2>
+                    <p class="text-sm text-slate-500">Track your complete relocation checklist</p>
+                </div>
+                <div class="text-right">
+                    <span id="overall-percentage" class="text-2xl font-black text-blue-600">0%</span>
+                    <span class="text-sm text-slate-500 block"><span id="completed-count">0</span> of <span id="total-count">0</span> items packed</span>
+                </div>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden border border-slate-200/50">
+                <div id="overall-progress-bar" class="bg-gradient-to-r from-blue-600 to-indigo-600 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Checklist Container -->
+        <div id="checklist-container" class="space-y-8">
+            <!-- Dynamically populated categories -->
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-12 bg-white/40">
+        <p>Relocation Hub • Hosted on GitHub Pages</p>
+    </footer>
+
+    <!-- Script to handle checklist data, state persistence, and rendering -->
+    <script>
+        const checklistData = [
+            {
+                id: 'documents',
+                title: '🔴 1. IMPORTANT DOCUMENTS',
+                group: 'documents',
+                items: [
+                    '🪪 Aadhaar card', '💳 PAN card', '🚗 Driving licence', '🛂 Passport', '🗳️ Voter ID',
+                    '📸 Passport-size photographs', '🎓 Educational certificates', '📄 Experience letters',
+                    '📜 Relieving letter', '✉️ Offer letter from new company', '💼 Joining/instruction documents',
+                    '💰 Salary slips — recent 3–6 months', '🏦 Bank documents/passbook', '🏥 Medical/insurance documents',
+                    '🎫 Train/flight/bus tickets', '📱 Updated Digi locker', '🏛️ Updated Umang', '✈️ Updated Digiyatra'
+                ]
+            },
+            {
+                id: 'office_clothing',
+                title: '👔 2. OFFICE CLOTHING',
+                group: 'clothing',
+                items: ['👔 Formal suit', '🧥 Suit cover', '🪝 Suit hanger', '🎗️ Formal belt', '👔 Formal tie', '⌚ Formal watch', '🧦 Socks', '🤧 Handkerchiefs']
+            },
+            {
+                id: 'casual_clothing',
+                title: '👕 3. CASUAL CLOTHES',
+                group: 'clothing',
+                items: [
+                    '👕 T-shirts', '👔 Casual shirts', '👖 Jeans', '👖 Casual trousers/chinos', '🩳 Shorts',
+                    '👖 Track pants', '🏃 Joggers', '🧥 Casual jacket', '🧶 Light sweater', '🧥 Hoodie',
+                    '☂️ Rain jacket/umbrella', '🧣 Winter clothes'
+                ]
+            },
+            {
+                id: 'night_wear',
+                title: '😴 4. NIGHT & HOME WEAR',
+                group: 'clothing',
+                items: ['🌙 Night suits', '👕 Sleeping T-shirts', '🩳 Sleeping shorts', '🏠 Home clothes', '🧹 Extra old T-shirts for cleaning/housework']
+            },
+            {
+                id: 'innerwear',
+                title: '🩲 5. UNDERWEAR & INNERWEAR',
+                group: 'clothing',
+                items: ['🩲 Underwear', '🎽 Vests/undershirts']
+            },
+            {
+                id: 'footwear',
+                title: '👞 6. SHOES & FOOTWEAR',
+                group: 'clothing',
+                items: ['👞 Formal shoes', '👟 Casual sneakers', '🩴 Flip-flops', '🧵 Extra shoelaces']
+            },
+            {
+                id: 'grooming',
+                title: '🧴 7. BATHROOM + GROOMING KIT',
+                group: 'grooming',
+                items: ['🧼 Face wash', '🧴 Face cream/moisturiser', '☀️ Sunscreen', '🔋 Trimmer & Accessories', '🪒 Razor', '☁️ Shaving cream/foam', '🖌️ Shaving brush', '💦 Aftershave']
+            },
+            {
+                id: 'accessories',
+                title: '🕶️ 8. PERSONAL ACCESSORIES',
+                group: 'grooming',
+                items: ['👓 Specs', '🕶️ Sunglasses', '⌚ Wristwatch & Accessories', '🪪 Wallet', '💵 Cash', '💳 Debit card', '💳 Credit card', '☂️ Umbrella', '💧 Water bottle']
+            },
+            {
+                id: 'electronics',
+                title: '💻 9. ELECTRONICS — VERY IMPORTANT',
+                group: 'electronics',
+                items: ['💻 Laptop & accessories', '🎧 Headphones', '🎵 Earphones', '📱 Phone & Accessories', '🔋 Power bank', '🗺️ Download offline maps']
+            },
+            {
+                id: 'medicine',
+                title: '💊 13. MEDICINE & FIRST-AID KIT',
+                group: 'electronics',
+                items: ['💊 Basic medicines']
+            },
+            {
+                id: 'backpack',
+                title: '🎒 16. TRAVEL-DAY BACKPACK',
+                group: 'backpack',
+                items: [
+                    '📱 Phone', '🪪 Wallet', '💵 Cash', '🛂 ID', '🎫 Tickets', '💻 Laptop', '🔌 Laptop charger',
+                    '🔋 Power bank', '🎵 Earphones', '💧 Water bottle', '💊 Medicines', '👓 Spectacles',
+                    '🕶️ Sunglasses', '🧻 Tissues', '🧼 Wet wipes', '✈️ Digi Yatra', '📱 Digi locker'
+                ]
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function loadState() {
+            const saved = localStorage.getItem('relocation_hub_state');
+            return saved ? JSON.parse(saved) : {};
+        }
+
+        function saveState(state) {
+            localStorage.setItem('relocation_hub_state', JSON.stringify(state));
+        }
+
+        function renderChecklist() {
+            const container = document.getElementById('checklist-container');
+            const state = loadState();
+            container.innerHTML = '';
+
+            let totalItems = 0;
+            let completedItems = 0;
+
+            checklistData.forEach(cat => {
+                if (currentFilter !== 'all' && cat.group !== currentFilter) return;
+
+                let catCompleted = 0;
+                let catTotal = cat.items.length;
+
+                const card = document.createElement('div');
+                card.className = 'bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm transition hover:shadow-md';
+
+                let listHtml = `<div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-900">${cat.title}</h3>
+                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200/60">${catCompleted}/${catTotal}</span>
+                </div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">`;
+
+                cat.items.forEach((item, index) => {
+                    const key = `${cat.id}_${index}`;
+                    const isChecked = !!state[key];
+                    totalItems++;
+                    if (isChecked) {
+                        catCompleted++;
+                        completedItems++;
+                    }
+
+                    listHtml += `
+                        <label class="flex items-center space-x-3 p-3 rounded-xl bg-slate-50/70 border border-slate-200/60 hover:bg-slate-100/80 cursor-pointer transition select-none group">
+                            <input type="checkbox" data-key="${key}" ${isChecked ? 'checked' : ''} onchange="toggleItem('${key}')" class="w-5 h-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 focus:ring-offset-white bg-white">
+                            <span class="text-sm font-medium text-slate-700 group-hover:text-slate-900 transition ${isChecked ? 'line-through text-slate-400' : ''}">${item}</span>
+                        </label>
+                    `;
+                });
+
+                // Update the category counter in the header after counting checked items
+                listHtml = listHtml.replace(`${catCompleted}/${catTotal}</span>`, `${catCompleted}/${catTotal}</span>`);
+                listHtml += `</div>`;
+                card.innerHTML = listHtml;
+                container.appendChild(card);
+            });
+
+            // Update overall progress
+            const pct = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
+            document.getElementById('overall-percentage').innerText = pct + '%';
+            document.getElementById('completed-count').innerText = completedItems;
+            document.getElementById('total-count').innerText = totalItems;
+            document.getElementById('overall-progress-bar').style.width = pct + '%';
+        }
+
+        function toggleItem(key) {
+            const state = loadState();
+            state[key] = !state[key];
+            saveState(state);
+            renderChecklist();
+        }
+
+        function switchTab(tab) {
+            currentFilter = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                if (btn.getAttribute('data-target') === tab) {
+                    btn.className = 'tab-btn px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap bg-slate-900 text-white shadow-md shadow-slate-900/10';
+                } else {
+                    btn.className = 'tab-btn px-4 py-2 rounded-lg text-sm font-medium transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900';
+                }
+            });
+            renderChecklist();
+        }
+
+        function resetChecklist() {
+            if (confirm('Are you sure you want to reset all checked items?')) {
+                localStorage.removeItem('relocation_hub_state');
+                renderChecklist();
+            }
+        }
+
+        // Initial render on load
+        document.addEventListener('DOMContentLoaded', renderChecklist);
+    </script>
+</body>
+</html>
